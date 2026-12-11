@@ -23,6 +23,8 @@ FaceTime on the Mac has no real picture-in-picture mode. When you make a movie f
 
 It's made for long-distance couples and friends who watch movies "together" over FaceTime, people who study or work on a call, and anyone who wants to keep seeing someone without giving up half the screen.
 
+> **Why I made this:** my girlfriend and I watch a lot of movies and shows together over FaceTime. I wanted the movie fullscreen, but I also wanted to see her reactions, not a giant FaceTime window parked over half the screen. So I built a little floating version of her that sits in the corner. It learned to ignore her blanket and my face along the way. If you're doing movie nights over FaceTime too, I hope it makes them a bit nicer.
+
 ## Features
 
 - Floating head over fullscreen apps. Netflix, YouTube or Disney+ in a fullscreen browser, the TV app, QuickTime, VLC, IINA, mpv, games: the bubble stays on top on every Space.

@@ -1,6 +1,6 @@
 #!/bin/bash
-# Builds a clean, release-ready FaceFloat.app (Apple Silicon + Intel) and a zip for
-# GitHub Releases, in dist/. Doesn't touch an installed copy or its permissions.
+# Builds a clean, release-ready FaceFloat.app (Apple Silicon + Intel), plus FaceFloat.dmg
+# and FaceFloat.zip for GitHub Releases, in dist/. Doesn't touch an installed copy or its permissions.
 # Needs Xcode or the Command Line Tools (xcode-select --install).
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -39,12 +39,26 @@ xattr -cr "$APP"
 codesign --force --sign - --timestamp=none "$APP"
 codesign --verify --strict --verbose=1 "$APP"
 
-ZIP="$DIST/FaceFloat-$VERSION-macOS.zip"
+# Disk image: opens a window with FaceFloat and an Applications shortcut to drag it onto.
+# Stable file names so https://github.com/mtprom/FaceFloat/releases/latest/download/FaceFloat.dmg
+# always points at the newest release.
+DMG="$DIST/FaceFloat.dmg"
+STAGE="$DIST/dmg"
+mkdir -p "$STAGE"
+cp -R "$APP" "$STAGE/"
+ln -s /Applications "$STAGE/Applications"
+hdiutil create -volname "FaceFloat" -srcfolder "$STAGE" -ov -format UDZO "$DMG" >/dev/null
+rm -rf "$STAGE"
+
+ZIP="$DIST/FaceFloat.zip"
 ditto -c -k --sequesterRsrc --keepParent "$APP" "$ZIP"
-shasum -a 256 "$ZIP" | tee "$ZIP.sha256"
+
+(cd "$DIST" && shasum -a 256 FaceFloat.dmg FaceFloat.zip | tee SHA256SUMS.txt)
 rm -f "$DIST"/build-*.log
 
 echo
+echo "Version: $VERSION"
 echo "Architectures: $(lipo -archs "$APP/Contents/MacOS/FaceFloat")"
 echo "App: $(pwd)/$APP"
+echo "DMG: $(pwd)/$DMG"
 echo "Zip: $(pwd)/$ZIP"

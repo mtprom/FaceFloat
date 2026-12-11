@@ -5,3 +5,4 @@ build/
 FaceFloat.app/
 build.log
 diag.txt
+__pycache__/

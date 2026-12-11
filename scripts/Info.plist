@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleName</key><string>FaceFloat</string>
+    <key>CFBundleDisplayName</key><string>FaceFloat</string>
+    <key>CFBundleIdentifier</key><string>local.facefloat</string>
+    <key>CFBundleExecutable</key><string>FaceFloat</string>
+    <key>CFBundleIconFile</key><string>AppIcon</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleShortVersionString</key><string>0.2</string>
+    <key>CFBundleVersion</key><string>2</string>
+    <key>LSMinimumSystemVersion</key><string>13.0</string>
+    <!-- Starts as an accessory app (menu bar + floating head, which lets the head sit over
+         fullscreen apps). The app switches itself to a regular Dock app while its window is open. -->
+    <key>LSUIElement</key><true/>
+    <key>LSApplicationCategoryType</key><string>public.app-category.utilities</string>
+    <key>NSHighResolutionCapable</key><true/>
+    <key>NSScreenCaptureUsageDescription</key>
+    <string>FaceFloat reads the FaceTime window so it can show the person you're calling as a floating head.</string>
+</dict>
+</plist>

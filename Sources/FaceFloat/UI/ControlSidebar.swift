@@ -43,6 +43,13 @@ struct ControlSidebar: View {
                 }
                 .controlSize(.regular)
                 Spacer()
+                Button(role: .destructive) {
+                    NSApp.terminate(nil)
+                } label: {
+                    Label("Quit", systemImage: "power")
+                }
+                .controlSize(.regular)
+                .help("Quit FaceFloat (⌘Q)")
             }
 
             Toggle("Floating head", isOn: Binding(

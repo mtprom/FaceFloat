@@ -7,3 +7,5 @@ build.log
 diag.txt
 __pycache__/
 check.log
+dist/
+package.log
